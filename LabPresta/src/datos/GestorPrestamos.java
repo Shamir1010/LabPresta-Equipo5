@@ -12,6 +12,7 @@ import java.util.List;
 import modelo.Prestamo;
 
 public class GestorPrestamos {
+
     private static final String RUTA_ARCHIVO = "prestamos.csv";
 
     public static List<Prestamo> cargarPrestamos() {
@@ -59,5 +60,15 @@ public class GestorPrestamos {
         } catch (IOException e) {
             System.err.println("Error al guardar prestamos.csv: " + e.getMessage());
         }
+    }
+
+    public static List<Prestamo> obtenerPrestamosVencidos(List<Prestamo> prestamos, LocalDate fechaReferencia) {
+        List<Prestamo> vencidos = new ArrayList<>();
+        for (Prestamo p : prestamos) {
+            if (p.estaVencido(fechaReferencia)) {
+                vencidos.add(p);
+            }
+        }
+        return vencidos;
     }
 }
