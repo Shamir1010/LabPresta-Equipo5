@@ -1,13 +1,14 @@
 package modelo;
 
 import java.time.LocalDate;
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import org.junit.Test;
 
 public class PrestamoTest {
 
     @Test
-    void detectaPrestamoVencidoYCalculaDiasDeAtraso() {
+    public void detectaPrestamoVencidoYCalculaDiasDeAtraso() {
         LocalDate fechaPrestamo = LocalDate.of(2026, 12, 9);
         LocalDate fechaLimite = LocalDate.of(2026, 12, 10);
         LocalDate hoy = LocalDate.of(2026, 12, 12);
