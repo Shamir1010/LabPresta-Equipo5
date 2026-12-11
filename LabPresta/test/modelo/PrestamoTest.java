@@ -2,6 +2,7 @@ package modelo;
 
 import java.time.LocalDate;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
@@ -18,4 +19,17 @@ public class PrestamoTest {
         assertTrue(prestamo.estaVencido(hoy));
         assertEquals(2, prestamo.calcularDiasAtraso(hoy));
     }
+    
+    @Test
+    public void prestamoConFechaLimiteHoyNoEstaVencido() {
+        LocalDate fechaPrestamo = LocalDate.of(2026, 12, 11);
+        LocalDate fechaLimite = LocalDate.of(2026, 12, 12);
+        LocalDate hoy = LocalDate.of(2026, 12, 12);
+
+        Prestamo prestamo = new Prestamo("LAP-02", "1712345678", fechaPrestamo, fechaLimite, null);
+
+        assertFalse(prestamo.estaVencido(hoy));
+        assertEquals(0, prestamo.calcularDiasAtraso(hoy));
+    }
+    
 }
