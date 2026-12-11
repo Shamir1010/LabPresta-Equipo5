@@ -1,6 +1,7 @@
 package modelo;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 public class Prestamo {
     private String codigoEquipo;
@@ -39,6 +40,13 @@ public class Prestamo {
 
     public boolean estaVencido(LocalDate fechaReferencia) {
         return estaActivo() && fechaReferencia.isAfter(fechaLimite);
+    }
+    
+    public long calcularDiasAtraso(LocalDate fechaReferencia) {
+        if (!estaVencido(fechaReferencia)) {
+            return 0;
+        }
+        return ChronoUnit.DAYS.between(fechaLimite, fechaReferencia);
     }
 
     public boolean estaAtrasado() {
