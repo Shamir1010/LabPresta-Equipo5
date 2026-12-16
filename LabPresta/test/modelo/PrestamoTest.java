@@ -31,5 +31,22 @@ public class PrestamoTest {
         assertFalse(prestamo.estaVencido(hoy));
         assertEquals(0, prestamo.calcularDiasAtraso(hoy));
     }
-    
+    @Test
+    public void devolucionDespuesDelLimiteEsTardia() {
+    LocalDate limite = LocalDate.of(2026, 12, 15);
+    Prestamo prestamo = new Prestamo(
+            "LAP-01", "1", limite.minusDays(1), limite, limite.plusDays(1));
+
+    assertTrue(prestamo.estaAtrasado());
+    }
+
+   @Test
+    public void devolucionEnLaFechaLimiteEsATiempo() {
+    LocalDate limite = LocalDate.of(2026, 12, 15);
+    Prestamo prestamo = new Prestamo(
+            "LAP-01", "1", limite.minusDays(1), limite, limite);
+
+    assertFalse(prestamo.estaAtrasado());
+    }
+   
 }
