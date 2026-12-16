@@ -1,5 +1,6 @@
 package datos;
 
+import java.util.Comparator;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -69,6 +70,9 @@ public class GestorPrestamos {
                 vencidos.add(p);
             }
         }
+        vencidos.sort(Comparator.comparingLong(
+        (Prestamo prestamo) -> prestamo.calcularDiasAtraso(fechaReferencia)
+        ).reversed());
         return vencidos;
     }
 }
