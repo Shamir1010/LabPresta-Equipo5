@@ -1,5 +1,8 @@
 package vista;
 
+import datos.GestorPrestamos;
+import datos.GestorUsuarios;
+import java.time.LocalDate;
 import datos.GestorEquipos;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -33,12 +36,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             actualizarTablaEquipos();
         });
         jTabbedPane1.setComponentAt(2, panelPrestamos);
-
+        PanelVencidos panelVencidos = new PanelVencidos();
+        jTabbedPane1.addTab("Préstamos vencidos", panelVencidos); 
+       
         jTabbedPane1.addChangeListener(e -> {
-            if (jTabbedPane1.getSelectedIndex() == 2) {
-                panelPrestamos.recargarDatos();
-            }
-        });
+       if (jTabbedPane1.getSelectedIndex() == 2) {
+        panelPrestamos.recargarDatos();
+        } else if (jTabbedPane1.getSelectedComponent() == panelVencidos) {
+        panelVencidos.mostrar(
+                GestorPrestamos.cargarPrestamos(),
+                GestorUsuarios.cargarUsuarios(),
+                LocalDate.now());
+        }
+     });
         listaEquipos = GestorEquipos.cargarEquipos();
         modeloTablaEquipos = new DefaultTableModel(new String[]{"Código", "Tipo", "Descripción", "Estado"}, 0) {
             @Override
