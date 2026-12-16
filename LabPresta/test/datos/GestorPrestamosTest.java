@@ -32,4 +32,20 @@ public class GestorPrestamosTest {
         assertEquals(1, vencidos.size());
         assertEquals("LAP-01", vencidos.get(0).getCodigoEquipo());
     }
+    @Test
+    public void ordenaVencidosDelMayorAlMenorAtraso() {
+    // Arrange
+    LocalDate hoy = LocalDate.of(2026, 12, 15);
+    Prestamo dosDias = new Prestamo(
+            "LAP-01", "1", hoy.minusDays(3), hoy.minusDays(2), null);
+    Prestamo cincoDias = new Prestamo(
+            "LAP-02", "2", hoy.minusDays(6), hoy.minusDays(5), null);
+
+    // Act
+    List<Prestamo> resultado = GestorPrestamos.obtenerPrestamosVencidos(
+            Arrays.asList(dosDias, cincoDias), hoy);
+
+    // Assert
+    assertEquals(Arrays.asList(cincoDias, dosDias), resultado);
+    }
 }
