@@ -67,3 +67,24 @@ La aplicación guarda automáticamente todos los cambios en archivos CSV delimit
 * `LabPresta/src/datos/` — Gestores de lectura y escritura CSV (`GestorEquipos.java`, `GestorUsuarios.java`, `GestorPrestamos.java`).
 * `LabPresta/src/vista/` — Interfaz gráfica Swing (`VentanaPrincipal.java`, `PanelUsuarios.java`, `PanelPrestamos.java`).
 * `LabPresta/dist/` — Archivo ejecutable `LabPresta.jar` y archivos `.csv` de prueba.
+
+
+## Integrantes y Roles (Sprint 2)
+- **Shamir Rivera** — Scrum Master / Desarrollador (`HU-C4`: Configuración de JUnit 4, detección de préstamos vencidos, cálculo de días de atraso y exclusión de devueltos)
+- **Karen Grefa** — Desarrolladora (`HU-C4`: Ordenamiento por atraso y pantalla de préstamos vencidos; `HU-C5`: Identificación de devoluciones tardías)
+- **Adrián Jara** — Desarrollador (`HU-C5`: Reglas de bloqueo por atrasos e integración)
+
+### HU-C4: Préstamos Vencidos (Pestaña *Préstamos vencidos*)
+- Detección automática de préstamos activos cuya fecha límite ha sido superada, excluyendo préstamos ya devueltos o que vencen el mismo día.
+- Cálculo de días de atraso y ordenamiento descendente (de mayor a menor atraso).
+- Visualización en tabla con código del equipo, nombre del usuario, teléfono y días de atraso, mostrando el mensaje *"No hay préstamos vencidos"* cuando la lista está vacía.
+
+### HU-C5: Bloqueo por Atrasos *(En desarrollo)*
+- Identificación de devoluciones tardías (posteriores a la fecha límite) frente a devoluciones a tiempo.
+- Reglas de bloqueo temporal por acumulación de devoluciones tardías e integración en la pestaña de préstamos.
+
+## Pruebas Unitarias (TDD con JUnit 4)
+El proyecto incluye pruebas unitarias implementadas con **JUnit 4.13.2** y **Hamcrest 1.3** (compatibles con Ant en Apache NetBeans). Para ejecutarlas:
+1. Abra el proyecto `LabPresta` en Apache NetBeans.
+2. Haga clic derecho sobre **`LabPresta`** → **Test** (`Alt + F6`).
+3. Verifique en la pestaña **Test Results** que todas las pruebas pasen al 100 %.
