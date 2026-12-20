@@ -7,6 +7,7 @@ import java.util.List;
 import static org.junit.Assert.assertEquals;
 import org.junit.Test;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 public class ControlBloqueosTest {
@@ -41,4 +42,22 @@ public class ControlBloqueosTest {
         assertEquals(LocalDate.of(2026, 12, 17), ControlBloqueos.obtenerFechaDesbloqueo("1712345678", prestamos));
     }
 
+    @Test
+    public void impidePrestamoConMotivoYFechaSiEstaBloqueado() {
+        Prestamo tardia1 = new Prestamo(
+                "LAP-01", "1712345678",
+                LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 2), LocalDate.of(2026, 12, 5)
+        );
+        Prestamo tardia2 = new Prestamo(
+                "PROY-01", "1712345678",
+                LocalDate.of(2026, 12, 7), LocalDate.of(2026, 12, 8), LocalDate.of(2026, 12, 10)
+        );
+        List<Prestamo> prestamos = Arrays.asList(tardia1, tardia2);
+
+        String mensaje = ControlBloqueos.obtenerMensajeBloqueo("1712345678", prestamos, LocalDate.of(2026, 12, 16));
+        assertNotNull(mensaje);
+        assertTrue(mensaje.contains("tardías"));
+        assertTrue(mensaje.contains("2026-12-17"));
+    }
+    
 }
