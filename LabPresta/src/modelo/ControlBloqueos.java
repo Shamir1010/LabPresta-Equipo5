@@ -5,7 +5,30 @@ import java.util.List;
 
 public class ControlBloqueos {
 
+    public static LocalDate obtenerFechaDesbloqueo(String cedulaUsuario, List<Prestamo> prestamos) {
+        if (cedulaUsuario == null || prestamos == null) {
+            return null;
+        }
+        int tardias = 0;
+        LocalDate ultimaTardia = null;
+
+        for (Prestamo p : prestamos) {
+            if (cedulaUsuario.equals(p.getCedulaUsuario()) && p.estaAtrasado()) {
+                tardias++;
+                if (ultimaTardia == null || p.getFechaDevolucion().isAfter(ultimaTardia)) {
+                    ultimaTardia = p.getFechaDevolucion();
+                }
+            }
+        }
+
+        if (tardias >= 2 && ultimaTardia != null) {
+            return ultimaTardia.plusDays(7);
+        }
+        return null;
+    }
+
     public static boolean estaBloqueado(String cedulaUsuario, List<Prestamo> prestamos, LocalDate fechaSolicitud) {
-        return false;
+        LocalDate fechaDesbloqueo = obtenerFechaDesbloqueo(cedulaUsuario, prestamos);
+        return fechaDesbloqueo != null && fechaSolicitud != null && fechaSolicitud.isBefore(fechaDesbloqueo);
     }
 }
