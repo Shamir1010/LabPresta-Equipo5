@@ -31,4 +31,20 @@ public class ControlBloqueos {
         LocalDate fechaDesbloqueo = obtenerFechaDesbloqueo(cedulaUsuario, prestamos);
         return fechaDesbloqueo != null && fechaSolicitud != null && fechaSolicitud.isBefore(fechaDesbloqueo);
     }
+    
+    public static String obtenerMensajeBloqueo(String cedulaUsuario, List<Prestamo> prestamos, LocalDate fechaSolicitud) {
+        if (!estaBloqueado(cedulaUsuario, prestamos, fechaSolicitud)) {
+            return null;
+        }
+        int tardias = 0;
+        for (Prestamo p : prestamos) {
+            if (cedulaUsuario.equals(p.getCedulaUsuario()) && p.estaAtrasado()) {
+                tardias++;
+            }
+        }
+        LocalDate fechaDesbloqueo = obtenerFechaDesbloqueo(cedulaUsuario, prestamos);
+        return "El usuario está bloqueado por tener " + tardias
+                + " devoluciones tardías. Podrá volver a pedir equipos desde el " + fechaDesbloqueo + ".";
+    }
+    
 }
