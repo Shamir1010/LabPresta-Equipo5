@@ -22,6 +22,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
+import modelo.ControlBloqueos;
 import modelo.Equipo;
 import modelo.Prestamo;
 import modelo.Usuario;
@@ -193,6 +194,15 @@ public class PanelPrestamos extends JPanel {
             }
         }
 
+        if (idxUsuario > 0 && fechaPrestamo != null) {
+            Usuario usuarioSeleccionado = listaUsuarios.get(idxUsuario - 1);
+            String mensajeBloqueo = ControlBloqueos.obtenerMensajeBloqueo(
+                    usuarioSeleccionado.getCedula(), listaPrestamos, fechaPrestamo);
+            if (mensajeBloqueo != null) {
+                errores.append("- ").append(mensajeBloqueo).append("\n");
+            }
+        }
+        
         if (errores.length() > 0) {
             JOptionPane.showMessageDialog(this,
                     "Corrija los siguientes errores antes de registrar:\n\n" + errores,
