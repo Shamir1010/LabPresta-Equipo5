@@ -1,10 +1,12 @@
 package modelo;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import org.junit.Test;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 public class ControlBloqueosTest {
 
@@ -21,4 +23,21 @@ public class ControlBloqueosTest {
 
         assertFalse(ControlBloqueos.estaBloqueado("1712345678", prestamos, LocalDate.of(2026, 12, 12)));
     }
+    
+@Test
+    public void bloqueaUsuarioPor7DiasCon2DevolucionesTardias() {
+        Prestamo tardiaReciente = new Prestamo(
+                "LAP-01", "1712345678",
+                LocalDate.of(2026, 12, 7), LocalDate.of(2026, 12, 8), LocalDate.of(2026, 12, 10)
+        );
+        Prestamo tardiaAnterior = new Prestamo(
+                "PROY-01", "1712345678",
+                LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 2), LocalDate.of(2026, 12, 5)
+        );
+        List<Prestamo> prestamos = Arrays.asList(tardiaReciente, tardiaAnterior);
+
+        assertTrue(ControlBloqueos.estaBloqueado("1712345678", prestamos, LocalDate.of(2026, 12, 14)));
+        assertEquals(LocalDate.of(2026, 12, 17), ControlBloqueos.obtenerFechaDesbloqueo("1712345678", prestamos));
+    }
+
 }
