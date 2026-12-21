@@ -79,7 +79,7 @@ La aplicación guarda automáticamente todos los cambios en archivos CSV delimit
 - Cálculo de días de atraso y ordenamiento descendente (de mayor a menor atraso).
 - Visualización en tabla con código del equipo, nombre del usuario, teléfono y días de atraso, mostrando el mensaje *"No hay préstamos vencidos"* cuando la lista está vacía.
 
-### HU-C5: Bloqueo por Atrasos *(En desarrollo)*
+### HU-C5: Bloqueo por Atrasos
 - Identificación de devoluciones tardías (posteriores a la fecha límite) frente a devoluciones a tiempo.
 - Reglas de bloqueo temporal por acumulación de devoluciones tardías e integración en la pestaña de préstamos.
 
